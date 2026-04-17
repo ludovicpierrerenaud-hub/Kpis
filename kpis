@@ -1,0 +1,165 @@
+"<!DOCTYPE html>
+<html lang=""en"">
+<head>
+<meta charset=""UTF-8""/>
+<meta name=""viewport"" content=""width=device-width,initial-scale=1.0""/>
+<title>Our Lives First Checklists — March 2026</title>
+<style>
+:root{--blue:#1F4E79;--red:#C00000;--green:#27AE60;--yellow:#F4D03F;--grey:#808080;--interv:#2E86AB;--light:#F4F6F9;--card:#fff;--border:#E0E0E0;--text:#212121;--muted:#6B6B6B;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--light);color:var(--text);}
+header{background:var(--blue);color:#fff;padding:24px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+header h1{font-size:1.5rem;font-weight:700;}
+header p{font-size:.85rem;opacity:.7;margin-top:3px;}
+.badge{background:var(--red);color:#fff;border-radius:6px;padding:6px 16px;font-size:.85rem;font-weight:600;}
+nav{background:#fff;border-bottom:2px solid var(--border);display:flex;overflow-x:auto;padding:0 24px;}
+nav button{border:none;background:none;padding:14px 20px;font-size:.82rem;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:.15s;}
+nav button:hover{color:var(--blue);}
+nav button.active{color:var(--blue);border-bottom-color:var(--blue);}
+main{max-width:1200px;margin:0 auto;padding:28px 20px 60px;}
+.zone-panel{display:none;}.zone-panel.active{display:block;}
+.zone-header{display:flex;align-items:center;gap:14px;margin-bottom:24px;}
+.zone-dot{width:14px;height:14px;border-radius:50%;}
+.zone-title{font-size:1.25rem;font-weight:700;}
+.kpi-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:28px;}
+.kpi-card{background:var(--card);border-radius:10px;border:1px solid var(--border);padding:18px 16px 14px;position:relative;overflow:hidden;}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;}
+.k-interv::before{background:var(--interv);}.k-prejob::before{background:var(--grey);}
+.k-sgl::before{background:var(--green);}.k-lsc::before{background:var(--yellow);}
+.kpi-name{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.kpi-val{font-size:2rem;font-weight:800;line-height:1;}
+.kpi-delta{margin-top:7px;font-size:.76rem;font-weight:600;}
+.kpi-delta.up{color:var(--green);}.kpi-delta.down{color:var(--red);}
+.kpi-nc{margin-top:4px;font-size:.68rem;color:var(--muted);}
+.charts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+.chart-card{background:var(--card);border-radius:10px;border:1px solid var(--border);padding:20px;}
+.chart-card h3{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;display:flex;align-items:center;gap:7px;}
+.ch-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0;}
+.bar-wrap{display:flex;align-items:flex-end;gap:4px;height:90px;}
+.b-col{display:flex;flex-direction:column;align-items:center;flex:1;gap:2px;}
+.b-bar{width:100%;border-radius:2px 2px 0 0;transition:opacity .15s;cursor:default;}
+.b-bar:hover{opacity:.75;}
+.b-lbl{font-size:.5rem;color:var(--muted);white-space:nowrap;writing-mode:vertical-lr;transform:rotate(180deg);max-height:30px;overflow:hidden;}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:.68rem;color:var(--muted);}
+.leg-dot{width:10px;height:10px;border-radius:2px;}
+footer{text-align:center;padding:20px;font-size:.68rem;color:var(--muted);border-top:1px solid var(--border);margin-top:40px;}
+@media(max-width:600px){header{padding:16px;}.kpi-val{font-size:1.5rem;}nav button{padding:12px 12px;font-size:.75rem;}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>&#10003; Our Lives First &mdash; Checklists</h1><p>Schneider Electric &middot; Managed Services &middot; 12-Month Rolling &middot; All Zones</p></div>
+  <div class=""badge"">March 2026</div>
+</header>
+<nav>
+  <button class=""active"" onclick=""showZone('global',this)"">&#127760; Global</button>
+  <button onclick=""showZone('afr',this)"">&#127968; AFR</button>
+  <button onclick=""showZone('apmo',this)"">&#127963; APMO</button>
+  <button onclick=""showZone('eomc',this)"">&#127965; EOMC</button>
+  <button onclick=""showZone('lub',this)"">&#128663; LUB</button>
+  <button onclick=""showZone('nm',this)"">&#128205; NM</button>
+</nav>
+<main>
+<div class=""zone-panel active"" id=""zone-global"">
+  <div class=""zone-header"" style=""margin-top:8px;""><div class=""zone-dot"" style=""background:#1F4E79;""></div><div class=""zone-title"">Global &mdash; All Zones</div></div>
+  <div class=""kpi-strip"">
+    <div class=""kpi-card k-interv""><div class=""kpi-name"">Interventions</div><div class=""kpi-val"">6,592</div><div class=""kpi-delta up"">&#9650; +10.0% vs Feb</div></div>
+    <div class=""kpi-card k-prejob""><div class=""kpi-name"">Prejob Briefing</div><div class=""kpi-val"">8,858</div><div class=""kpi-delta up"">&#9650; +9.3% vs Feb</div><div class=""kpi-nc"">253 NC (2.9%)</div></div>
+    <div class=""kpi-card k-sgl""><div class=""kpi-name"">Safety Green Light</div><div class=""kpi-val"">11,969</div><div class=""kpi-delta up"">&#9650; +13.6% vs Feb</div><div class=""kpi-nc"">863 Red Lights (7.2%)</div></div>
+    <div class=""kpi-card k-lsc""><div class=""kpi-name"">Life Saving Checks</div><div class=""kpi-val"">7,613</div><div class=""kpi-delta up"">&#9650; +13.6% vs Feb</div><div class=""kpi-nc"">292 NC (3.8%)</div></div>
+  </div>
+  <div class=""charts-grid"" id=""charts-global""></div>
+</div>
+<div class=""zone-panel"" id=""zone-afr"">
+  <div class=""zone-header"" style=""margin-top:8px;""><div class=""zone-dot"" style=""background:#E74C3C;""></div><div class=""zone-title"">AFR &mdash; Africa</div></div>
+  <div class=""kpi-strip"">
+    <div class=""kpi-card k-interv""><div class=""kpi-name"">Interventions</div><div class=""kpi-val"">5,280</div><div class=""kpi-delta up"">&#9650; +6.6% vs Feb</div></div>
+    <div class=""kpi-card k-prejob""><div class=""kpi-name"">Prejob Briefing</div><div class=""kpi-val"">7,187</div><div class=""kpi-delta up"">&#9650; +5.4% vs Feb</div><div class=""kpi-nc"">177 NC (2.5%)</div></div>
+    <div class=""kpi-card k-sgl""><div class=""kpi-name"">Safety Green Light</div><div class=""kpi-val"">9,265</div><div class=""kpi-delta up"">&#9650; +9.4% vs Feb</div><div class=""kpi-nc"">715 Red Lights (7.7%)</div></div>
+    <div class=""kpi-card k-lsc""><div class=""kpi-name"">Life Saving Checks</div><div class=""kpi-val"">6,495</div><div class=""kpi-delta up"">&#9650; +14.3% vs Feb</div><div class=""kpi-nc"">178 NC (2.7%)</div></div>
+  </div>
+  <div class=""charts-grid"" id=""charts-afr""></div>
+</div>
+<div class=""zone-panel"" id=""zone-apmo"">
+  <div class=""zone-header"" style=""margin-top:8px;""><div class=""zone-dot"" style=""background:#2980B9;""></div><div class=""zone-title"">APMO &mdash; Asia Pacific Middle East</div></div>
+  <div class=""kpi-strip"">
+    <div class=""kpi-card k-interv""><div class=""kpi-name"">Interventions</div><div class=""kpi-val"">202</div><div class=""kpi-delta down"">&#9660; -6.5% vs Feb</div></div>
+    <div class=""kpi-card k-prejob""><div class=""kpi-name"">Prejob Briefing</div><div class=""kpi-val"">220</div><div class=""kpi-delta down"">&#9660; -5.6% vs Feb</div><div class=""kpi-nc"">6 NC (2.7%)</div></div>
+    <div class=""kpi-card k-sgl""><div class=""kpi-name"">Safety Green Light</div><div class=""kpi-val"">266</div><div class=""kpi-delta down"">&#9660; -6.7% vs Feb</div><div class=""kpi-nc"">7 Red Lights (2.6%)</div></div>
+    <div class=""kpi-card k-lsc""><div class=""kpi-name"">Life Saving Checks</div><div class=""kpi-val"">219</div><div class=""kpi-delta down"">&#9660; -18.9% vs Feb</div><div class=""kpi-nc"">4 NC (1.8%)</div></div>
+  </div>
+  <div class=""charts-grid"" id=""charts-apmo""></div>
+</div>
+<div class=""zone-panel"" id=""zone-eomc"">
+  <div class=""zone-header"" style=""margin-top:8px;""><div class=""zone-dot"" style=""background:#8E44AD;""></div><div class=""zone-title"">EOMC &mdash; Europe Overseas &amp; Caribbean</div></div>
+  <div class=""kpi-strip"">
+    <div class=""kpi-card k-interv""><div class=""kpi-name"">Interventions</div><div class=""kpi-val"">364</div><div class=""kpi-delta up"">&#9650; +63.2% vs Feb</div></div>
+    <div class=""kpi-card k-prejob""><div class=""kpi-name"">Prejob Briefing</div><div class=""kpi-val"">442</div><div class=""kpi-delta up"">&#9650; +70.7% vs Feb</div><div class=""kpi-nc"">23 NC (5.2%)</div></div>
+    <div class=""kpi-card k-sgl""><div class=""kpi-name"">Safety Green Light</div><div class=""kpi-val"">960</div><div class=""kpi-delta up"">&#9650; +47.0% vs Feb</div><div class=""kpi-nc"">48 Red Lights (5.0%)</div></div>
+    <div class=""kpi-card k-lsc""><div class=""kpi-name"">Life Saving Checks</div><div class=""kpi-val"">404</div><div class=""kpi-delta up"">&#9650; +14.8% vs Feb</div><div class=""kpi-nc"">70 NC (17.3%)</div></div>
+  </div>
+  <div class=""charts-grid"" id=""charts-eomc""></div>
+</div>
+<div class=""zone-panel"" id=""zone-lub"">
+  <div class=""zone-header"" style=""margin-top:8px;""><div class=""zone-dot"" style=""background:#E67E22;""></div><div class=""zone-title"">LUB &mdash; Lubricants &amp; Americas</div></div>
+  <div class=""kpi-strip"">
+    <div class=""kpi-card k-interv""><div class=""kpi-name"">Interventions</div><div class=""kpi-val"">161</div><div class=""kpi-delta up"">&#9650; +28.8% vs Feb</div></div>
+    <div class=""kpi-card k-prejob""><div class=""kpi-name"">Prejob Briefing</div><div class=""kpi-val"">222</div><div class=""kpi-delta up"">&#9650; +28.3% vs Feb</div><div class=""kpi-nc"">14 NC (6.3%)</div></div>
+    <div class=""kpi-card k-sgl""><div class=""kpi-name"">Safety Green Light</div><div class=""kpi-val"">426</div><div class=""kpi-delta up"">&#9650; +24.2% vs Feb</div><div class=""kpi-nc"">24 Red Lights (5.6%)</div></div>
+    <div class=""kpi-card k-lsc""><div class=""kpi-name"">Life Saving Checks</div><div class=""kpi-val"">379</div><div class=""kpi-delta up"">&#9650; +18.4% vs Feb</div><div class=""kpi-nc"">16 NC (4.2%)</div></div>
+  </div>
+  <div class=""charts-grid"" id=""charts-lub""></div>
+</div>
+<div class=""zone-panel"" id=""zone-nm"">
+  <div class=""zone-header"" style=""margin-top:8px;""><div class=""zone-dot"" style=""background:#27AE60;""></div><div class=""zone-title"">NM &mdash; Northern Markets</div></div>
+  <div class=""kpi-strip"">
+    <div class=""kpi-card k-interv""><div class=""kpi-name"">Interventions</div><div class=""kpi-val"">585</div><div class=""kpi-delta up"">&#9650; +23.4% vs Feb</div></div>
+    <div class=""kpi-card k-prejob""><div class=""kpi-name"">Prejob Briefing</div><div class=""kpi-val"">787</div><div class=""kpi-delta up"">&#9650; +27.3% vs Feb</div><div class=""kpi-nc"">33 NC (4.2%)</div></div>
+    <div class=""kpi-card k-sgl""><div class=""kpi-name"">Safety Green Light</div><div class=""kpi-val"">1,052</div><div class=""kpi-delta up"">&#9650; +33.0% vs Feb</div><div class=""kpi-nc"">67 Red Lights (6.4%)</div></div>
+    <div class=""kpi-card k-lsc""><div class=""kpi-name"">Life Saving Checks</div><div class=""kpi-val"">116</div><div class=""kpi-delta up"">&#9650; +52.6% vs Feb</div><div class=""kpi-nc"">24 NC (20.7%)</div></div>
+  </div>
+  <div class=""charts-grid"" id=""charts-nm""></div>
+</div>
+</main>
+<footer>Our Lives First Checklists &middot; KPI's MS March 2026 &middot; Schneider Electric Managed Services</footer>
+<script>
+function showZone(id,btn){document.querySelectorAll('.zone-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));document.getElementById('zone-'+id).classList.add('active');btn.classList.add('active');}
+const MONTHS=[""Apr 25"",""May 25"",""Jun 25"",""Jul 25"",""Aug 25"",""Sep 25"",""Oct 25"",""Nov 25"",""Dec 25"",""Jan 26"",""Feb 26"",""Mar 26""];
+const DATA={
+  global:{interv:[4990,5274,4919,5883,5727,6113,6522,6220,5531,5677,5991,6592],pj:{ok:[6557,7173,6607,7941,6755,7373,8202,7953,7231,7359,7919,8611],nc:[482,353,529,834,690,264,261,195,228,189,253,253]},sgl:{ok:[11685,11560,10011,11205,9474,10260,10666,9944,8794,8584,9761,11116],rl:[1608,1371,1472,1009,909,954,924,880,929,782,863,863]},lsc:{ok:[6947,6915,6469,7626,6732,7174,7013,6805,5929,5971,6377,7322],nc:[586,459,591,474,490,384,283,333,444,323,292,292]}},
+  afr:{interv:[null,null,4152,4535,4268,5132,5178,5284,5474,5080,4540,4646],pj:{ok:[5682,6346,5890,7107,6221,6593,7029,6750,6139,6195,6676,7187],nc:[527,286,287,449,716,526,223,199,157,148,146,177]},sgl:{ok:[9740,9798,8435,9603,8311,8667,8831,8072,7134,6816,7777,9265],rl:[1608,1353,1062,1164,839,682,647,654,659,704,689,715]},lsc:{ok:[5995,6283,5794,6842,6190,6435,6267,6090,5170,5105,5465,6495],nc:[657,468,368,503,414,419,275,180,251,323,217,178]}},
+  apmo:{interv:[null,null,154,245,248,311,176,251,328,315,216,202],pj:{ok:[169,267,251,311,183,261,344,324,310,260,233,220],nc:[3,5,1,9,16,10,6,6,3,3,6,6]},sgl:{ok:[355,433,373,430,301,408,437,450,409,376,285,266],rl:[81,166,187,180,88,96,106,32,34,53,14,7]},lsc:{ok:[406,220,197,274,217,277,253,219,245,261,270,219],nc:[119,22,13,22,12,12,13,11,3,12,15,4]}},
+  eomc:{interv:[null,null,200,197,190,212,202,250,286,264,223,364],pj:{ok:[202,200,200,249,235,272,335,293,219,238,259,442],nc:[46,37,25,35,29,64,13,19,15,15,4,23]},sgl:{ok:[649,618,570,587,581,644,857,764,642,543,653,960],rl:[60,41,23,47,42,40,70,63,53,36,25,48]},lsc:{ok:[323,305,301,386,287,324,425,392,261,269,352,404],nc:[45,61,47,50,44,45,79,69,34,48,51,70]}},
+  lub:{interv:[null,null,157,111,83,93,46,73,93,110,125,161],pj:{ok:[159,113,83,93,45,73,98,116,150,194,173,222],nc:[19,33,19,12,16,12,7,3,2,6,6,14]},sgl:{ok:[265,145,149,203,113,130,182,227,226,289,343,426],rl:[18,27,17,17,5,16,15,12,11,28,28,24]},lsc:{ok:[106,40,80,81,85,175,122,134,268,343,320,379],nc:[5,6,12,5,2,10,10,7,18,24,27,16]}},
+  nm:{interv:[null,null,324,181,125,135,125,255,341,451,474,585],pj:{ok:[328,231,135,181,164,300,377,494,426,528,618,787],nc:[183,117,9,21,34,69,13,32,18,53,27,33]},sgl:{ok:[649,532,437,382,311,581,606,663,579,761,791,1052],rl:[259,170,78,64,23,64,94,156,122,103,26,67]},lsc:{ok:[117,67,94,43,13,33,55,73,66,114,76,116],nc:[112,29,18,10,2,4,7,16,20,37,13,24]}}
+};
+function buildCharts(zoneKey){
+  const d=DATA[zoneKey],container=document.getElementById('charts-'+zoneKey);
+  if(container.children.length>0)return;
+  [[' Interventions','#2E86AB',[{label:'Interventions',color:'#2E86AB',values:d.interv}]],
+   ['Prejob Briefing','#808080',[{label:'Compliant',color:'#808080',values:d.pj.ok},{label:'Non-Compliant',color:'#C00000',values:d.pj.nc}]],
+   ['Safety Green Light','#27AE60',[{label:'Green Lights',color:'#27AE60',values:d.sgl.ok},{label:'Red Lights',color:'#C00000',values:d.sgl.rl}]],
+   ['Life Saving Checks','#b8960a',[{label:'Compliant',color:'#F4D03F',values:d.lsc.ok},{label:'Non-Compliant',color:'#C00000',values:d.lsc.nc}]]
+  ].forEach(([title,dot,series])=>{
+    const card=document.createElement('div');card.className='chart-card';
+    const h3=document.createElement('h3');const sp=document.createElement('span');sp.className='ch-dot';sp.style.background=dot;h3.appendChild(sp);h3.appendChild(document.createTextNode(title));card.appendChild(h3);
+    const allVals=series.flatMap(s=>s.values.filter(v=>v!=null));const maxVal=Math.max(...allVals)||1;
+    const wrap=document.createElement('div');wrap.className='bar-wrap';
+    MONTHS.forEach((lbl,i)=>{
+      const col=document.createElement('div');col.className='b-col';
+      const br=document.createElement('div');br.style.cssText='display:flex;align-items:flex-end;gap:1px;width:100%;height:90px;';
+      series.forEach(s=>{const b=document.createElement('div');b.className='b-bar';b.style.background=s.color;b.style.height=(s.values[i]!=null?Math.max(2,s.values[i]/maxVal*88):0)+'px';b.style.flex='1';b.title=(s.values[i]!=null?s.values[i].toLocaleString():'n/a')+' — '+lbl;br.appendChild(b);});
+      const ll=document.createElement('div');ll.className='b-lbl';ll.textContent=lbl;
+      col.appendChild(br);col.appendChild(ll);wrap.appendChild(col);
+    });
+    card.appendChild(wrap);
+    const leg=document.createElement('div');leg.className='legend';
+    series.forEach(s=>{const it=document.createElement('span');it.className='leg-item';const d2=document.createElement('span');d2.className='leg-dot';d2.style.background=s.color;it.appendChild(d2);it.appendChild(document.createTextNode(s.label));leg.appendChild(it);});
+    card.appendChild(leg);container.appendChild(card);
+  });
+}
+['global','afr','apmo','eomc','lub','nm'].forEach(buildCharts);
+</script>
+</body>
+</html>"
